@@ -27,6 +27,7 @@ Uso:
 """
 
 from datetime import datetime, timezone
+from typing import Optional
 from app.extensions import db
 from app.models.audit_log import AuditLog
 
@@ -35,9 +36,9 @@ def log_action(
     entity_type: str,
     entity_id: str,
     action: str,
-    user_id: str | None = None,
-    old_value: dict | None = None,
-    new_value: dict | None = None,
+    user_id: Optional[str] = None,
+    old_value: Optional[dict] = None,
+    new_value: Optional[dict] = None,
 ) -> AuditLog:
     """
     Cria um registro de auditoria e adiciona à sessão atual do SQLAlchemy.
@@ -62,8 +63,8 @@ def log_status_change(
     entity_id: str,
     old_status: str,
     new_status: str,
-    user_id: str | None = None,
-    extra: dict | None = None,
+    user_id: Optional[str] = None,
+    extra: Optional[dict] = None,
 ) -> AuditLog:
     """
     Atalho para registrar mudanças de status.
@@ -87,7 +88,7 @@ def log_create(
     entity_type: str,
     entity_id: str,
     snapshot: dict,
-    user_id: str | None = None,
+    user_id: Optional[str] = None,
 ) -> AuditLog:
     """Registra a criação de um novo registro."""
     return log_action(
@@ -105,7 +106,7 @@ def log_upload(
     entity_id: str,
     file_key: str,
     file_type: str,
-    user_id: str | None = None,
+    user_id: Optional[str] = None,
 ) -> AuditLog:
     """Registra upload de arquivo vinculado a um registro."""
     return log_action(

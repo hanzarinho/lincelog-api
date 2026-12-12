@@ -11,7 +11,6 @@ class Config:
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,
         "pool_recycle": 300,
-        "connect_args": {"sslmode": "require"} if os.environ.get("DATABASE_URL") else {},
     }
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
