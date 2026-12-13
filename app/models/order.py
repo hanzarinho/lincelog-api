@@ -73,6 +73,11 @@ class Order(db.Model):
     route_orders = db.relationship("RouteOrder", back_populates="order", lazy="dynamic")
 
     def to_dict(self, include_items=False):
+        # Verifica invoice via query direta para evitar problema de lazy loading
+        from app.models.invoice import Invoice
+        from app.extensions import db
+        has_inv = db.session.query(Invoice.id).filter_by(order_id=self.id).first() is not None
+
         data = {
             "id":           self.id,
             "order_number": self.order_number,
@@ -86,7 +91,7 @@ class Order(db.Model):
             "separator":    self.separator.name if self.separator else None,
             "total_boxes":  self.total_boxes,
             "notes":        self.notes,
-            "has_invoice":  self.invoice is not None,
+            "has_invoice":  has_inv,
             "created_at":   self.created_at.isoformat(),
             "updated_at":   self.updated_at.isoformat() if self.updated_at else None,
         }
