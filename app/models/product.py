@@ -46,7 +46,7 @@ class StockMovement(db.Model):
     id                = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     product_id        = db.Column(db.String(36), db.ForeignKey("products.id"), nullable=False)
     # "in" = entrada (recebimento), "out" = saída (pedido faturado)
-    movement_type     = db.Column(db.String(10), nullable=False)
+    movement_type     = db.Column(db.String(30), nullable=False)
     quantity          = db.Column(db.Numeric(12, 3), nullable=False)
     reference_type    = db.Column(db.String(30))    # "purchase_order" | "order"
     reference_id      = db.Column(db.String(36))
