@@ -114,16 +114,42 @@ def complete_separation(order_id):
     order.total_boxes  = int(total_boxes)
     user_id            = get_jwt_identity()
 
+    # ── Baixa de estoque ──────────────────────────────────────────────────────
+    from app.models.product import Product, StockMovement
+    stock_movements = []
+    for item in order.items:
+        if not item.product_id:
+            continue
+        product = Product.query.get(item.product_id)
+        if not product:
+            continue
+        qty = float(item.quantity)
+        product.stock_qty = float(product.stock_qty) - qty
+        movement = StockMovement(
+            product_id     = product.id,
+            movement_type  = "out",
+            quantity       = qty,
+            reference_type = "order",
+            reference_id   = order.id,
+            created_by     = user_id,
+        )
+        db.session.add(movement)
+        stock_movements.append({"product_id": product.id, "qty": qty})
+
     log_status_change(
         entity_type = "order",
         entity_id   = order.id,
         old_status  = old_status,
         new_status  = "separado",
         user_id     = user_id,
-        extra       = {"separator_id": separator_id, "total_boxes": total_boxes},
+        extra       = {
+            "separator_id":   separator_id,
+            "total_boxes":    total_boxes,
+            "stock_movements": stock_movements,
+        },
     )
     db.session.commit()
-    return success(order.to_dict(), message="Separação concluída.")
+    return success(order.to_dict(), message="Separação concluída e estoque atualizado.")
 
 
 # ── POST /<order_id>/flag-shortage ───────────────────────────────────────────
