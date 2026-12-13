@@ -100,6 +100,7 @@ def create_client():
         email        = body.get("email"),
     )
     db.session.add(client)
+    db.session.flush()
     log_create("client", client.id, client.to_dict(), get_jwt_identity())
     db.session.commit()
     return created(client.to_dict())

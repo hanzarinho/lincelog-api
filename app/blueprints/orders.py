@@ -143,6 +143,7 @@ def create_order():
             quantity   = quantity,
         ))
 
+    db.session.flush()
     log_create("order", order.id, {"order_number": order.order_number, "client_id": client_id}, user_id)
     db.session.commit()
     return created(order.to_dict(include_items=True))

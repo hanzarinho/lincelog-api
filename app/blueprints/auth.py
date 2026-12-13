@@ -106,6 +106,7 @@ def create_user():
     db.session.add(user)
 
     current_user_id = get_jwt_identity()
+    db.session.flush()
     log_create("user", user.id, {"name": name, "email": email, "role": role}, current_user_id)
 
     db.session.commit()

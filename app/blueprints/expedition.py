@@ -141,6 +141,7 @@ def create_route():
         log_status_change("order", order.id, old_status, "em_rota", user_id,
                           extra={"route_id": route.id})
 
+    db.session.flush()
     log_create("route", route.id, {"route_number": route.route_number, "order_ids": order_ids}, user_id)
     db.session.commit()
     return created(route.to_dict(include_orders=True), message="Roteiro criado.")
