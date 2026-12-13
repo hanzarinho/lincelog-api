@@ -43,13 +43,16 @@ def generate_presigned_upload(folder: str, filename: str, content_type: str) -> 
     expiry = current_app.config["R2_PRESIGN_EXPIRY"]
 
     client = _get_client()
+
+    # Monta os params sem ContentType para evitar mismatch browser↔R2
+    # (browsers reportam tipos inconsistentes para XML, especialmente no Windows)
+    params = {"Bucket": bucket, "Key": file_key}
+    if content_type and not content_type.endswith("xml"):
+        params["ContentType"] = content_type
+
     upload_url = client.generate_presigned_url(
         "put_object",
-        Params={
-            "Bucket": bucket,
-            "Key": file_key,
-            "ContentType": content_type,
-        },
+        Params=params,
         ExpiresIn=expiry,
     )
 
