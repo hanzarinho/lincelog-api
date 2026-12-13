@@ -60,4 +60,12 @@ def create_app():
     def health():
         return {"status": "ok"}
 
+    # ── Handler de erro 500 com detalhes ──────────────────────────────────────
+    import traceback
+    @app.errorhandler(500)
+    def internal_error(e):
+        tb = traceback.format_exc()
+        app.logger.error(tb)
+        return {"error": "Internal Server Error", "detail": str(e), "traceback": tb}, 500
+
     return app
