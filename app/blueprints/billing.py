@@ -244,17 +244,20 @@ def attach_invoice(order_id):
 # ── GET /<order_id>/invoice ───────────────────────────────────────────────────
 @bp.get("/<string:order_id>/invoice")
 @jwt_required()
-@role_required("faturamento", "adm")
+@role_required("faturamento", "adm", "vendedor", "comprador", "operador")
 def get_invoice(order_id):
     order = Order.query.get(order_id)
     if not order:
         return not_found("Pedido")
-    if not order.invoice:
+
+    # Busca invoice diretamente para evitar lazy loading
+    from app.models.invoice import Invoice
+    inv = Invoice.query.filter_by(order_id=order_id).first()
+    if not inv:
         return not_found("Nota Fiscal")
 
     # Gera presigned URLs para download
     from app.services.storage import generate_presigned_download
-    inv  = order.invoice
     data = inv.to_dict()
     if inv.nfe_pdf_url:
         data["nfe_pdf_download"] = generate_presigned_download(inv.nfe_pdf_url)
