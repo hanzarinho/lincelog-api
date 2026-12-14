@@ -101,7 +101,10 @@ def create_client():
     )
     db.session.add(client)
     db.session.flush()
-    log_create("client", client.id, client.to_dict(), get_jwt_identity())
+    log_create("client", client.id, {
+        "company_name": client.company_name,
+        "cnpj":         client.cnpj,
+    }, get_jwt_identity())
     db.session.commit()
     return created(client.to_dict())
 
