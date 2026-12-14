@@ -297,7 +297,7 @@ def create_vehicle():
     vehicle = Vehicle(
         plate      = plate,
         model      = body.get("model"),
-        carrier_id = body.get("carrier_id"),
+        carrier_id = body.get("carrier_id") or None,
     )
     db.session.add(vehicle)
     db.session.commit()

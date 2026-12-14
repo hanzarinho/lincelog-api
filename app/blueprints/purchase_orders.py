@@ -68,8 +68,8 @@ def create_purchase_order():
     po = PurchaseOrder(
         order_number  = order_number,
         supplier_name = supplier,
-        carrier_id    = body.get("carrier_id"),
-        notes         = body.get("notes"),
+        carrier_id    = body.get("carrier_id") or None,
+        notes         = body.get("notes") or None,
         created_by    = user_id,
     )
     db.session.add(po)
