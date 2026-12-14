@@ -72,10 +72,10 @@ def create_purchase_order():
         notes         = body.get("notes"),
         created_by    = user_id,
     )
-    db.session.add(order)
+    db.session.add(po)
 
     for item in body.get("items", []):
-        db.session.add(OrderItem(
+        db.session.add(PurchaseOrderItem(
             purchase_order = po,
             product_id     = item.get("product_id"),
             product_name   = item.get("product_name", "").strip(),
@@ -84,6 +84,7 @@ def create_purchase_order():
         ))
 
     db.session.flush()
+    log_create("purchase_order", po.id, po.to_dict(), user_id)    db.session.flush()
     log_create("purchase_order", po.id, po.to_dict(), user_id)
     db.session.commit()
     return created(po.to_dict(include_items=True))
