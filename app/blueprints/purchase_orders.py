@@ -84,7 +84,6 @@ def create_purchase_order():
         ))
 
     db.session.flush()
-    log_create("purchase_order", po.id, po.to_dict(), user_id)    db.session.flush()
     log_create("purchase_order", po.id, po.to_dict(), user_id)
     db.session.commit()
     return created(po.to_dict(include_items=True))
