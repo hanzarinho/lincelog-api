@@ -75,7 +75,12 @@ def create_product():
     )
     db.session.add(product)
     db.session.flush()  # gera o ID sem commitar
-    log_create("product", product.id, product.to_dict(), user_id)
+    log_create("product", product.id, {
+        "code": product.code,
+        "name": product.name,
+        "unit": product.unit,
+        "stock_qty": float(product.stock_qty),
+    }, user_id)
     db.session.commit()
     return created(product.to_dict())
 
