@@ -12,6 +12,12 @@ class Product(db.Model):
     description = db.Column(db.Text)
     unit        = db.Column(db.String(10), default="UN")
     stock_qty   = db.Column(db.Numeric(12, 3), default=0, nullable=False)
+    min_stock   = db.Column(db.Numeric(12, 3), default=0)        # Estoque mínimo
+    price       = db.Column(db.Numeric(12, 4), default=0)        # Preço de venda
+    ipi         = db.Column(db.Numeric(5, 2), default=0)         # IPI (%)
+    discount    = db.Column(db.Numeric(5, 2), default=0)         # Desconto (%)
+    barcode     = db.Column(db.String(60))                        # Código de barras / EAN
+    category    = db.Column(db.String(100))                       # Categoria / Grupo
     active      = db.Column(db.Boolean, default=True, nullable=False)
     created_at  = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     updated_at  = db.Column(
@@ -34,6 +40,12 @@ class Product(db.Model):
             "description": self.description,
             "unit":        self.unit,
             "stock_qty":   float(self.stock_qty),
+            "min_stock":   float(self.min_stock or 0),
+            "price":       float(self.price or 0),
+            "ipi":         float(self.ipi or 0),
+            "discount":    float(self.discount or 0),
+            "barcode":     self.barcode,
+            "category":    self.category,
             "active":      self.active,
             "created_at":  self.created_at.isoformat(),
         }

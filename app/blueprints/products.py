@@ -72,6 +72,12 @@ def create_product():
         description = body.get("description"),
         unit        = body.get("unit", "UN"),
         stock_qty   = body.get("stock_qty", 0),
+        min_stock   = body.get("min_stock", 0),
+        price       = body.get("price", 0),
+        ipi         = body.get("ipi", 0),
+        discount    = body.get("discount", 0),
+        barcode     = body.get("barcode") or None,
+        category    = body.get("category") or None,
     )
     db.session.add(product)
     db.session.flush()  # gera o ID sem commitar
@@ -114,6 +120,18 @@ def update_product(product_id):
         product.unit = body["unit"]
     if "active" in body:
         product.active = bool(body["active"])
+    if "min_stock" in body:
+        product.min_stock = body["min_stock"]
+    if "price" in body:
+        product.price = body["price"]
+    if "ipi" in body:
+        product.ipi = body["ipi"]
+    if "discount" in body:
+        product.discount = body["discount"]
+    if "barcode" in body:
+        product.barcode = body["barcode"] or None
+    if "category" in body:
+        product.category = body["category"] or None
 
     db.session.commit()
     return success(product.to_dict())
